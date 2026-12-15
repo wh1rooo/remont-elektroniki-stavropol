@@ -1,259 +1,400 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ремонт электроники</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ремонт электроники в Ставрополе — мастерская «Схема»</title>
+  <meta name="description" content="Ремонт и настройка электроники в Ставрополе: телефоны, ноутбуки, планшеты, мониторы, телевизоры, Windows, Wi-Fi, подбор комплектующих. Приём в офисе и выезд. Диагностика бесплатно при ремонте, гарантия до 6 месяцев.">
+  <meta name="theme-color" content="#fafbfd">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ремонт электроники в Ставрополе — мастерская «Схема»">
+  <meta property="og:description" content="Ремонт в офисе или выезд к вам. Работаю сам: называю цену до начала работ, даю гарантию, помогаю с запчастями.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M44 22c-3-3-7-5-11-5-8 0-14 6-14 15s6 15 14 15c4 0 8-2 11-5' fill='none' stroke='%2315151c' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E">
 
-  body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #2b2b33;
-    /* мягкий белый фон с лёгкими переливами */
-    background:
-      radial-gradient(circle at 15% 20%, rgba(190, 205, 235, .35), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(210, 225, 245, .40), transparent 45%),
-      #fafbfd;
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
 
-  /* ===== ГЕРОЙ-ЭКРАН ===== */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 0 8%;
-    gap: 40px;
-  }
+  <link rel="stylesheet" href="style.css">
 
-  .hero-text { flex: 1; max-width: 55%; }
-
-  .hero-text h1 {
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    line-height: 1.1;
-    font-weight: 800;
-    color: #2b2b33;
-  }
-
-  /* еле заметная белая подсветка текста */
-  .hero-text h1 span {
-    background: linear-gradient(90deg, #ffffff, #c9d4e8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 2px 8px rgba(120, 140, 180, .25));
-  }
-
-  .hero-text p {
-    margin-top: 20px;
-    font-size: 1.15rem;
-    color: #5c6070;
-    max-width: 480px;
-    opacity: 0;
-    animation: fadeUp 1s .4s ease forwards;
-  }
-
-  /* прозрачная (стеклянная) кнопка */
-  .hero-text .btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 34px;
-    border-radius: 30px;
-    background: rgba(255, 255, 255, .55);
-    border: 1px solid rgba(255, 255, 255, .8);
-    color: #2b2b33;
-    font-weight: 700;
-    text-decoration: none;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px rgba(140, 160, 200, .18);
-    transition: box-shadow .3s, transform .3s;
-  }
-  .hero-text .btn:hover {
-    box-shadow: 0 12px 40px rgba(140, 160, 200, .30);
-    transform: translateY(-2px);
-  }
-
-  /* стеклянная карточка под текстом */
-  .glass-card {
-    margin-top: 28px;
-    padding: 18px 24px;
-    max-width: 420px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, .45);
-    border: 1px solid rgba(255, 255, 255, .7);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 8px 30px rgba(140, 160, 200, .15);
-    color: #4a4e5c;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(25px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ===== ФИГУРА СПРАВА ===== */
-  .hero-figure {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    perspective: 900px;
-  }
-
-  .hero-figure svg {
-    width: min(420px, 42vw);
-    height: auto;
-    transition: transform .1s linear;
-    filter: drop-shadow(0 20px 45px rgba(140, 160, 200, .30));
-    will-change: transform;
-  }
-
-  /* стеклянная секция услуг */
-  .section {
-    min-height: 80vh;
-    padding: 100px 8%;
-  }
-
-  .section h2 {
-    text-align: center;
-    margin-bottom: 40px;
-    color: #2b2b33;
-  }
-
-  .cards {
-    display: flex;
-    gap: 24px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .card {
-    padding: 28px;
-    width: 260px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, .5);
-    border: 1px solid rgba(255, 255, 255, .8);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 10px 35px rgba(140, 160, 200, .15);
-    transition: transform .3s, box-shadow .3s;
-  }
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 45px rgba(140, 160, 200, .25);
-  }
-  .card h3 { margin-bottom: 10px; color: #2b2b33; }
-  .card p  { color: #5c6070; }
-
-  @media (max-width: 768px) {
-    .hero { flex-direction: column; text-align: center; }
-    .hero-text { max-width: 100%; }
-  }
-</style>
+  <script>
+    window.setTimeout(function () {
+      if (!window.__aosReady) document.documentElement.classList.add('no-aos');
+    }, 2000);
+  </script>
+  <noscript>
+    <style>[data-aos] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
 </head>
-<body>
+<body id="top">
 
-<section class="hero">
-  <div class="hero-text">
-    <h1>Ремонт электроники<br><span>с гарантией</span></h1>
-    <p>Чиним компьютеры, ноутбуки и телефоны быстро и честно. Диагностика — бесплатно.</p>
-    <div class="glass-card">Работаем ежедневно с 9:00 до 20:00 · Ставрополь</div>
-    <a class="btn" href="#uslugi">Оставить заявку</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
   </div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- КОМПЬЮТЕР В СВЕТЛОМ СТИЛЕ -->
-  <div class="hero-figure">
-    <svg id="rotor" viewBox="0 0 260 260">
+  <!-- Чёрный компьютер с белой подсветкой, прибит справа -->
+  <div class="pc-float" aria-hidden="true">
+    <svg id="pcRotor" viewBox="0 0 260 260">
       <defs>
-        <linearGradient id="case" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff"/>
-          <stop offset="1" stop-color="#dfe7f2"/>
+        <linearGradient id="pcCase" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#26262f"/>
+          <stop offset="1" stop-color="#0d0d12"/>
         </linearGradient>
-        <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#f2f6fc"/>
-          <stop offset="1" stop-color="#dde6f3"/>
+        <linearGradient id="pcScreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1c1c26"/>
+          <stop offset="1" stop-color="#0d0d12"/>
         </linearGradient>
       </defs>
 
-      <!-- мягкая тень под компьютером -->
-      <ellipse cx="130" cy="240" rx="100" ry="12" fill="#8ca2c8" opacity="0.15"/>
+      <ellipse cx="130" cy="240" rx="100" ry="12" fill="#8ca2c8" opacity="0.35"/>
 
-      <!-- монитор -->
-      <rect x="40" y="30" width="180" height="115" rx="10" fill="url(#screen)"
-            stroke="#ffffff" stroke-width="3"/>
-      <!-- белый круг на экране -->
-      <circle cx="130" cy="88" r="34" fill="none" stroke="#ffffff" stroke-width="3"/>
-      <circle cx="130" cy="88" r="22" fill="#ffffff" opacity="0.8"/>
-      <!-- линии на экране -->
-      <g stroke="#b9c8de" stroke-width="3" stroke-linecap="round" opacity="0.8">
-        <line x1="62" y1="52"  x2="118" y2="52"/>
-        <line x1="62" y1="66"  x2="150" y2="66"/>
+      <rect x="40" y="30" width="180" height="115" rx="10" fill="url(#pcScreen)" stroke="#ffffff" stroke-width="3"/>
+      <circle cx="130" cy="88" r="34" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+      <circle cx="130" cy="88" r="22" fill="#ffffff" opacity="0.25"/>
+      <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55">
+        <line x1="62" y1="52" x2="118" y2="52"/>
+        <line x1="62" y1="66" x2="150" y2="66"/>
         <line x1="62" y1="120" x2="130" y2="120"/>
-        <line x1="62" y1="134" x2="110" y2="134"/>
       </g>
 
-      <!-- ножка монитора -->
-      <rect x="118" y="145" width="24" height="20" fill="#e6edf6"/>
+      <rect x="118" y="145" width="24" height="20" fill="#1a1a24"/>
       <rect x="90" y="163" width="100" height="10" rx="5" fill="#ffffff"/>
 
-      <!-- системный блок -->
-      <rect x="185" y="120" width="60" height="105" rx="8" fill="url(#case)"
-            stroke="#ffffff" stroke-width="3"/>
-      <!-- белые полосы подсветки -->
-      <g stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+      <rect x="185" y="120" width="60" height="105" rx="8" fill="url(#pcCase)" stroke="#ffffff" stroke-width="3"/>
+      <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9">
         <line x1="200" y1="140" x2="230" y2="140"/>
         <line x1="200" y1="152" x2="230" y2="152"/>
       </g>
       <circle cx="215" cy="180" r="6" fill="#ffffff"/>
-      <circle cx="215" cy="180" r="12" fill="none" stroke="#ffffff" opacity="0.5"/>
-      <!-- вентилятор -->
-      <g stroke="#b9c8de" stroke-width="2" opacity="0.6" fill="none">
+      <circle cx="215" cy="180" r="12" fill="none" stroke="#ffffff" opacity="0.45"/>
+      <g stroke="#ffffff" stroke-width="2" opacity="0.35" fill="none">
         <circle cx="215" cy="205" r="14"/>
         <line x1="201" y1="205" x2="229" y2="205"/>
         <line x1="215" y1="191" x2="215" y2="219"/>
       </g>
 
-      <!-- клавиатура -->
-      <rect x="40" y="205" width="120" height="26" rx="6" fill="#ffffff"
-            stroke="#dde6f3" stroke-width="2"/>
-      <g fill="#b9c8de" opacity="0.7">
+      <rect x="40" y="205" width="120" height="26" rx="6" fill="#16161f" stroke="#ffffff" stroke-width="2"/>
+      <g fill="#ffffff" opacity="0.55">
         <rect x="50" y="212" width="12" height="5" rx="2"/><rect x="66" y="212" width="12" height="5" rx="2"/>
         <rect x="82" y="212" width="12" height="5" rx="2"/><rect x="98" y="212" width="12" height="5" rx="2"/>
         <rect x="114" y="212" width="12" height="5" rx="2"/><rect x="130" y="212" width="12" height="5" rx="2"/>
       </g>
     </svg>
   </div>
-</section>
 
-<section class="section" id="uslugi">
-  <h2>Наши услуги</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Компьютеры</h3>
-      <p>Чистка, апгрейд, замена деталей, установка систем.</p>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.6h2.1l1.4 3.6-1.8 1.2a11.4 11.4 0 0 0 7.3 7.3l1.2-1.8 3.6 1.4v2.1a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.6 3.6 3.2 10.3a.6.6 0 0 0 0 1.1l4.8 1.7 1.8 5.3a.6.6 0 0 0 1.1.1l2.4-2.9 4.8 3.5a.6.6 0 0 0 .9-.4l3-14.2a.6.6 0 0 0-.4-.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 13.1 9-7.4-6.4 9.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 19h20M10 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4.2l2.4-6 4.2 12 2.4-6h5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.7a15 15 0 0 1 19 0M5.8 12.3a10 10 0 0 1 12.4 0M9 15.8a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2.8 8.5 4.4v9.6L12 21.2l-8.5-4.4V7.2L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.5 7.2 8.5 4.5 8.5-4.5M12 11.7v9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6.1c0 4.5-3.3 7.8-8 9.1-4.7-1.3-8-4.6-8-9.1V6l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.7 12 2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.3v5l3.2 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m20.5 6.3-11.2 11.2-5.8-5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Мастерская «Схема» — в начало страницы">
+        <span class="brand-mark" aria-hidden="true">С</span>
+        <span class="brand-text">
+          <strong>Схема</strong>
+          <span>ремонт электроники</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#top" class="is-active" data-nav="top">Главная</a>
+        <a href="#services" data-nav="services">Услуги</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79064900708">+7 (906) 490 07 08</a>
+        <a class="btn btn-ghost btn-sm header-tg" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
+          Telegram
+        </a>
+        <a class="btn btn-primary btn-sm header-call" href="tel:+79064900708">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          Позвонить
+        </a>
+        <a class="icon-btn header-call-icon" href="tel:+79064900708" aria-label="Позвонить по номеру +7 (906) 490 07 08">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        </a>
+        <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="card">
-      <h3>Ноутбуки</h3>
-      <p>Замена экрана, клавиатуры, ремонт после залития.</p>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <nav class="wrap" aria-label="Мобильная навигация">
+        <ul>
+          <li><a href="#top">Главная</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a class="mobile-phone" href="tel:+79064900708">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            +7 (906) 490-07-08
+          </a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="card">
-      <h3>Телефоны</h3>
-      <p>Замена дисплеев, аккумуляторов, разъёмов зарядки.</p>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="status-pill"><span class="pulse" aria-hidden="true"></span>Ставрополь · приём в офисе и выезд</p>
+            <h1 id="hero-title">Ремонт и настройка <span class="grad">электроники</span> в Ставрополе</h1>
+            <p class="hero-lead">Ремонт в офисе или выезд к вам. Работаю сам: называю цену до начала работ, даю гарантию и помогаю с запчастями.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="tel:+79064900708">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                Позвонить
+              </a>
+              <a class="btn btn-ghost" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
+                Написать в Telegram
+              </a>
+            </div>
+
+            <ul class="hero-chips">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>12 лет опыта</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>Диагностика 0 ₽ при ремонте</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Гарантия до 6 месяцев</li>
+            </ul>
+          </div>
+
+          <aside class="hero-panel glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="150" aria-label="Условия работы">
+            <div class="panel-head">
+              <span class="panel-path">~/master/status</span>
+              <span class="panel-live"><i aria-hidden="true"></i>принимаю заявки</span>
+            </div>
+
+            <dl class="panel-list">
+              <div class="panel-row"><dt>приём</dt><dd>Офис · ул. Лермонтова, 000</dd></div>
+              <div class="panel-row"><dt>выезд</dt><dd>Ставрополь и край</dd></div>
+              <div class="panel-row"><dt>диагностика</dt><dd><b>0 ₽</b> при ремонте</dd></div>
+              <div class="panel-row"><dt>гарантия</dt><dd>до 6 месяцев</dd></div>
+              <div class="panel-row"><dt>часы</dt><dd>Пн–Сб · 09:00–19:00 <span>(МСК+0)</span></dd></div>
+            </dl>
+
+            <div class="panel-term">
+              <span class="prompt" aria-hidden="true">&gt;</span>
+              <span>ожидаю вашу заявку</span>
+              <span class="caret" aria-hidden="true"></span>
+            </div>
+          </aside>
+        </div>
+
+        <ul class="quick-services" aria-label="Основные услуги">
+          <li data-aos="fade-up" data-aos-duration="800">
+            <a class="quick-card glass" href="#services">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              <h3>Телефоны и планшеты</h3>
+              <span class="quick-price">от 1 500 ₽</span>
+            </a>
+          </li>
+          <li data-aos="fade-up" data-aos-duration="800" data-aos-delay="80">
+            <a class="quick-card glass" href="#services">
+              <svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>
+              <h3>Ноутбуки и ПК</h3>
+              <span class="quick-price">от 2 000 ₽</span>
+            </a>
+          </li>
+          <li data-aos="fade-up" data-aos-duration="800" data-aos-delay="160">
+            <a class="quick-card glass" href="#services">
+              <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
+              <h3>Windows и программы</h3>
+              <span class="quick-price">от 1 000 ₽</span>
+            </a>
+          </li>
+          <li data-aos="fade-up" data-aos-duration="800" data-aos-delay="240">
+            <a class="quick-card glass" href="#services">
+              <svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>
+              <h3>Wi-Fi и сети</h3>
+              <span class="quick-price">от 800 ₽</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head" data-aos="fade-up" data-aos-duration="800">
+          <p class="eyebrow"><span class="eyebrow-num">01</span> Услуги</p>
+          <h2 id="services-title">Что ремонтирую и настраиваю</h2>
+          <p>Беру в работу телефоны, ноутбуки, планшеты, мониторы, телевизоры и другую бытовую электронику. Если не уверены, что ваш случай — мой, позвоните: подскажу по телефону.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service service-wide glass" data-aos="fade-up" data-aos-duration="800">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <span class="service-price">от 1 500 ₽</span>
+            </div>
+            <h3>Ремонт телефонов и планшетов</h3>
+            <p>Замена экранов, аккумуляторов и разъёмов, чистка после влаги, пайка плат. Скажу, что имеет смысл ремонтировать, а что — нет.</p>
+          </article>
+
+          <article class="service service-wide glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+              <span class="service-price">от 2 000 ₽</span>
+            </div>
+            <h3>Ремонт ноутбуков</h3>
+            <p>Не включается, перегревается, шумит, не держит заряд — найду причину и починю. Чистка от пыли и замена термопасты — отдельная услуга.</p>
+          </article>
+
+          <article class="service glass" data-aos="fade-up" data-aos-duration="800">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+              <span class="service-price">от 2 500 ₽</span>
+            </div>
+            <h3>Мониторы и телевизоры</h3>
+            <p>Нет изображения, полосы на экране, не работает подсветка. Ремонтирую блоки питания и платы, подбираю совместимые детали.</p>
+          </article>
+
+          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span>
+              <span class="service-price">0 ₽ при ремонте</span>
+            </div>
+            <h3>Диагностика</h3>
+            <p>Разберу, проверю питание и плату, назову причину и точную стоимость. Бесплатно, если ремонт делаете у меня.</p>
+          </article>
+
+          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg></span>
+              <span class="service-price">от 1 000 ₽</span>
+            </div>
+            <h3>Windows и программы</h3>
+            <p>Установка и переустановка Windows, драйверы, офисные программы, антивирус. Сохраню ваши файлы, если диск ещё читается.</p>
+          </article>
+
+          <article class="service glass" data-aos="fade-up" data-aos-duration="800">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+              <span class="service-price">от 800 ₽</span>
+            </div>
+            <h3>Wi-Fi и сети</h3>
+            <p>Настрою роутер, усилю сигнал в квартире, соберу домашнюю сеть, подключу принтер и сетевой диск.</p>
+          </article>
+
+          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg></span>
+              <span class="service-price">от 1 200 ₽</span>
+            </div>
+            <h3>Установка техники</h3>
+            <p>Телевизоры, кронштейны, видеокамеры, приставки. Подключу, настрою и покажу, как пользоваться.</p>
+          </article>
+
+          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="service-top">
+              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+              <span class="service-price">0 ₽ при заказе</span>
+            </div>
+            <h3>Подбор и покупка</h3>
+            <p>Помогу выбрать устройство или комплектующие под задачу и бюджет. Могу купить и привезти — с чеком и гарантией магазина.</p>
+          </article>
+        </div>
+
+        <div class="cta-strip glass" data-aos="fade-up" data-aos-duration="800">
+          <div class="wrap">
+            <div class="cta-inner">
+              <h3>Есть вопрос?</h3>
+              <p>Позвоните или напишите — расскажу, что можно сделать с вашей техникой.</p>
+              <div class="cta-actions">
+                <a class="btn btn-primary" href="tel:+79064900708">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                  Позвонить
+                </a>
+                <a class="btn btn-ghost" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
+                  Написать в Telegram
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand" href="#top" aria-label="Мастерская «Схема» — в начало страницы">
+              <span class="brand-mark" aria-hidden="true">С</span>
+              <span class="brand-text">
+                <strong>Схема</strong>
+                <span>ремонт электроники</span>
+              </span>
+            </a>
+            <p class="footer-text">Работаю в Ставрополе: ремонт телефонов, ноутбуков, планшетов, мониторов, телевизоров и другой электроники. Диагностика бесплатно при ремонте.</p>
+          </div>
+          <div class="footer-col">
+            <nav class="nav" aria-label="Навигация в подвале">
+              <a href="#top">Главная</a>
+              <a href="#services">Услуги</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <div class="footer-contacts">
+              <a href="tel:+79064900708">+7 (906) 490 07 08</a>
+              <a href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <address>Ставрополь, ул. Лермонтова, 000<br>Пн–Сб · 09:00–19:00</address>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <p class="footer-copyright">© 2026 Мастерская «Схема». Все права защищены.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
+    <div class="wrap">
+      <div class="mobile-bar-inner">
+        <a class="btn btn-primary" href="tel:+79064900708">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          Позвонить
+        </a>
+        <a class="btn btn-ghost" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
+          Telegram
+        </a>
+      </div>
     </div>
   </div>
-</section>
 
-<script>
-  const rotor = document.getElementById('rotor');
-
-  window.addEventListener('scroll', () => {
-    const rotate = Math.min(window.scrollY / 8, 180);
-    rotor.style.transform = `rotateY(${rotate}deg)`;
-  });
-</script>
-
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
+
