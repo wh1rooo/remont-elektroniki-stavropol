@@ -407,7 +407,7 @@ img, svg { display: block; }
   top: 50%;
   transform: translateY(-50%);
   width: min(430px, 33vw);
-  z-index: 0;               /* за контентом */
+  z-index: 0;
   pointer-events: none;
   opacity: .9;
   perspective: 900px;
@@ -417,7 +417,21 @@ img, svg { display: block; }
 .pc-float svg {
   width: 100%; height: auto;
   will-change: transform;
-  transition: transform .15s linear;
+  transform: rotateY(0deg);
+}
+
+/* лёгкая пульсация свечения */
+.pc-float svg { animation: pcGlow 4s ease-in-out infinite; }
+@keyframes pcGlow {
+  0%, 100% { filter: drop-shadow(0 0 25px rgba(255, 255, 255, .25)); }
+  50%      { filter: drop-shadow(0 0 45px rgba(255, 255, 255, .45)); }
+}
+
+/* вращение лопастей вентиляторов */
+.fan-blades { animation: fanSpin 3s linear infinite; transform-origin: 0 0; }
+@keyframes fanSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
 @media (max-width: 900px) {
