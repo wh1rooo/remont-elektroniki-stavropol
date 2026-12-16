@@ -42,8 +42,18 @@
 (function () {
   var rotor = document.getElementById('pcRotor');
   if (!rotor) return;
+
+  var current = 0;
+  var target = 0;
+
+  function tick() {
+    current += (target - current) * 0.12;
+    rotor.style.transform = 'rotateY(' + current.toFixed(2) + 'deg)';
+    requestAnimationFrame(tick);
+  }
+  tick();
+
   window.addEventListener('scroll', function () {
-    var rotate = Math.min(window.scrollY / 8, 180);
-    rotor.style.transform = 'rotateY(' + rotate + 'deg)';
+    target = Math.min(window.scrollY / 8, 180);
   }, { passive: true });
 })();
