@@ -1,400 +1,1423 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ремонт электроники в Ставрополе — мастерская «Схема»</title>
-  <meta name="description" content="Ремонт и настройка электроники в Ставрополе: телефоны, ноутбуки, планшеты, мониторы, телевизоры, Windows, Wi-Fi, подбор комплектующих. Приём в офисе и выезд. Диагностика бесплатно при ремонте, гарантия до 6 месяцев.">
-  <meta name="theme-color" content="#fafbfd">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Ремонт электроники в Ставрополе — мастерская «Схема»">
-  <meta property="og:description" content="Ремонт в офисе или выезд к вам. Работаю сам: называю цену до начала работ, даю гарантию, помогаю с запчастями.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M44 22c-3-3-7-5-11-5-8 0-14 6-14 15s6 15 14 15c4 0 8-2 11-5' fill='none' stroke='%2315151c' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA — 3D-печать и модели в Ставрополе | Bambu Lab P1S</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-soft: rgba(18, 18, 22, 0.55);
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(255, 255, 255, 0.085);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f4f4f6;
+      --muted: rgba(244, 244, 246, 0.58);
+      --accent: #d8e2ef;
+      --ui-alpha: 1;
+    }
 
-  <link rel="stylesheet" href="style.css">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <script>
-    window.setTimeout(function () {
-      if (!window.__aosReady) document.documentElement.classList.add('no-aos');
-    }, 2000);
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Фоновые свечения */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(210, 225, 255, 0.09), transparent 42%),
+        radial-gradient(circle at 15% 65%, rgba(255, 255, 255, 0.035), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(180, 205, 255, 0.045), transparent 40%);
+    }
+
+    /* Шапка */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 18px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5, 5, 6, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo span {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 400;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .glass-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .glass-control input {
+      width: 64px;
+      accent-color: #cfd8e6;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.13);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #f2f3f5;
+      color: #08080a;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .btn-light:hover {
+      background: #ffffff;
+10:09
+transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-dark {
+      background: rgba(10, 10, 12, 0.72);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-dark:hover {
+      background: rgba(25, 25, 30, 0.9);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 120px 36px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 68vh;
+    }
+
+    /* Гигантская надпись на фоне как FIRN */
+    .hero-bg-title {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(110px, 23vw, 340px);
+      letter-spacing: 0.04em;
+      line-height: 0.85;
+      user-select: none;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.28) 55%, rgba(255,255,255,0.04) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0.88;
+      transform: translateY(10px) scale(1.02);
+      transition: transform 0.2s ease-out;
+      z-index: 1;
+    }
+
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+    }
+
+    #three-canvas:active {
+      cursor: grabbing;
+    }
+
+    .hero-overlay-left {
+      position: absolute;
+      left: 0;
+      bottom: 32px;
+      z-index: 5;
+      max-width: 320px;
+    }
+
+    .hero-overlay-right {
+      position: absolute;
+      right: 0;
+      bottom: 32px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      max-width: 300px;
+      text-align: right;
+    }
+
+    .micro-label {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.38);
+      animation: pulseDown 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDown {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.45; }
+      50% { transform: translate(-50%, 6px); opacity: 0.9; }
+    }
+
+    /* Секции */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 110px 36px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(32px, 4.2vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-top: 6px;
+    }
+
+    .section-sub {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    /* Прозрачные панели/стекло */
+    .glass-panel {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+      opacity: var(--ui-alpha);
+    }
+
+    /* Секция "Три формата" (аналог Три вкуса холода) */
+10:09
+.formats-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .format-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .format-item {
+      position: relative;
+      padding: 22px 24px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .format-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .format-item.active {
+      background: var(--glass);
+      border-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .format-item h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.76);
+      transition: color 0.25s ease;
+    }
+
+    .format-item.active h3 {
+      color: #fff;
+    }
+
+    .format-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .format-preview {
+      position: relative;
+      min-height: 420px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .printer-badge-card {
+      position: relative;
+      z-index: 2;
+      align-self: flex-end;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      font-size: 12px;
+      color: #dfe6f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a6ffcb;
+      box-shadow: 0 0 12px #a6ffcb;
+    }
+
+    .preview-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-visual .big-word {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .preview-visual p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 360px;
+    }
+
+    .printer-glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 68%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    /* Секция характеристик (аналог Состав без лишнего) */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .specs-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: 28px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .spec-num {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: #fff;
+    }
+
+    .spec-num small {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .spec-info h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .spec-info p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .specs-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .layer-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .layer-bar::after {
+10:09
+content: "";
+      position: absolute;
+      inset: 0;
+      width: 78%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.25), #ffffff);
+      border-radius: inherit;
+      animation: printProgress 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes printProgress {
+      0% { width: 42%; }
+      100% { width: 94%; }
+    }
+
+    /* Секция Где заказать (аналог Где взять FIRN) */
+    .where-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .place-card {
+      padding: 28px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .place-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .place-card .num {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .place-card h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin: 18px 0 10px;
+    }
+
+    .place-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .place-card .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      color: rgba(255,255,255,0.76);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Анимация появления при скролле */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Футер */
+    footer {
+      position: relative;
+      z-index: 2;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 36px 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Модалка заказа */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      padding: 32px;
+      background: rgba(18, 18, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      backdrop-filter: blur(22px);
+      transform: translateY(16px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0);
+    }
+
+    .modal h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+10:09
+border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Адаптив */
+    @media (max-width: 960px) {
+      header {
+        padding: 14px 20px;
+      }
+      nav {
+        display: none;
+      }
+      .hero {
+        padding: 96px 20px 40px;
+      }
+      .hero-overlay-left, .hero-overlay-right {
+        position: static;
+        max-width: 100%;
+        text-align: left;
+        align-items: flex-start;
+        margin-top: 14px;
+      }
+      .formats-grid, .specs-grid, .cards-3 {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 72px 20px;
+      }
+      .spec-row {
+        grid-template-columns: 110px 1fr;
+        gap: 14px;
+      }
+    }
+  </style>
+
+  <!-- Three.js ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
   </script>
-  <noscript>
-    <style>[data-aos] { opacity: 1 !important; transform: none !important; }</style>
-  </noscript>
 </head>
-<body id="top">
+<body>
+  <div class="ambient-bg"></div>
 
-  <div class="ambient" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="blob blob-4"></div>
-  </div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <!-- Чёрный компьютер с белой подсветкой, прибит справа -->
-  <div class="pc-float" aria-hidden="true">
-    <svg id="pcRotor" viewBox="0 0 260 260">
-      <defs>
-        <linearGradient id="pcCase" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#26262f"/>
-          <stop offset="1" stop-color="#0d0d12"/>
-        </linearGradient>
-        <linearGradient id="pcScreen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#1c1c26"/>
-          <stop offset="1" stop-color="#0d0d12"/>
-        </linearGradient>
-      </defs>
-
-      <ellipse cx="130" cy="240" rx="100" ry="12" fill="#8ca2c8" opacity="0.35"/>
-
-      <rect x="40" y="30" width="180" height="115" rx="10" fill="url(#pcScreen)" stroke="#ffffff" stroke-width="3"/>
-      <circle cx="130" cy="88" r="34" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
-      <circle cx="130" cy="88" r="22" fill="#ffffff" opacity="0.25"/>
-      <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55">
-        <line x1="62" y1="52" x2="118" y2="52"/>
-        <line x1="62" y1="66" x2="150" y2="66"/>
-        <line x1="62" y1="120" x2="130" y2="120"/>
-      </g>
-
-      <rect x="118" y="145" width="24" height="20" fill="#1a1a24"/>
-      <rect x="90" y="163" width="100" height="10" rx="5" fill="#ffffff"/>
-
-      <rect x="185" y="120" width="60" height="105" rx="8" fill="url(#pcCase)" stroke="#ffffff" stroke-width="3"/>
-      <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9">
-        <line x1="200" y1="140" x2="230" y2="140"/>
-        <line x1="200" y1="152" x2="230" y2="152"/>
-      </g>
-      <circle cx="215" cy="180" r="6" fill="#ffffff"/>
-      <circle cx="215" cy="180" r="12" fill="none" stroke="#ffffff" opacity="0.45"/>
-      <g stroke="#ffffff" stroke-width="2" opacity="0.35" fill="none">
-        <circle cx="215" cy="205" r="14"/>
-        <line x1="201" y1="205" x2="229" y2="205"/>
-        <line x1="215" y1="191" x2="215" y2="219"/>
-      </g>
-
-      <rect x="40" y="205" width="120" height="26" rx="6" fill="#16161f" stroke="#ffffff" stroke-width="2"/>
-      <g fill="#ffffff" opacity="0.55">
-        <rect x="50" y="212" width="12" height="5" rx="2"/><rect x="66" y="212" width="12" height="5" rx="2"/>
-        <rect x="82" y="212" width="12" height="5" rx="2"/><rect x="98" y="212" width="12" height="5" rx="2"/>
-        <rect x="114" y="212" width="12" height="5" rx="2"/><rect x="130" y="212" width="12" height="5" rx="2"/>
-      </g>
-    </svg>
-  </div>
-
-  <a class="skip" href="#main">Перейти к содержанию</a>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.6h2.1l1.4 3.6-1.8 1.2a11.4 11.4 0 0 0 7.3 7.3l1.2-1.8 3.6 1.4v2.1a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.8a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.6 3.6 3.2 10.3a.6.6 0 0 0 0 1.1l4.8 1.7 1.8 5.3a.6.6 0 0 0 1.1.1l2.4-2.9 4.8 3.5a.6.6 0 0 0 .9-.4l3-14.2a.6.6 0 0 0-.4-.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8 13.1 9-7.4-6.4 9.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 19h20M10 15h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4.2l2.4-6 4.2 12 2.4-6h5.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7.5" height="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.7a15 15 0 0 1 19 0M5.8 12.3a10 10 0 0 1 12.4 0M9 15.8a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor"/></symbol>
-      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="12.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2.8 8.5 4.4v9.6L12 21.2l-8.5-4.4V7.2L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.5 7.2 8.5 4.5 8.5-4.5M12 11.7v9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6.1c0 4.5-3.3 7.8-8 9.1-4.7-1.3-8-4.6-8-9.1V6l8-3.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.7 12 2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.3v5l3.2 2.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m20.5 6.3-11.2 11.2-5.8-5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    </defs>
-  </svg>
-
-  <header class="site-header" id="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Мастерская «Схема» — в начало страницы">
-        <span class="brand-mark" aria-hidden="true">С</span>
-        <span class="brand-text">
-          <strong>Схема</strong>
-          <span>ремонт электроники</span>
-        </span>
-      </a>
-
-      <nav class="nav" aria-label="Основная навигация">
-        <a href="#top" class="is-active" data-nav="top">Главная</a>
-        <a href="#services" data-nav="services">Услуги</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="header-phone" href="tel:+79064900708">+7 (906) 490 07 08</a>
-        <a class="btn btn-ghost btn-sm header-tg" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
-          Telegram
-        </a>
-        <a class="btn btn-primary btn-sm header-call" href="tel:+79064900708">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          Позвонить
-        </a>
-        <a class="icon-btn header-call-icon" href="tel:+79064900708" aria-label="Позвонить по номеру +7 (906) 490 07 08">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-        </a>
-        <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
-          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-        </button>
+  <!-- ШАПКА -->
+  <header>
+    <a href="#" class="logo">FORMA <span>STAVROPOL</span></a>
+    <nav>
+      <a href="#formats">Форматы</a>
+      <a href="#specs">Технологии</a>
+      <a href="#where">Где забрать</a>
+    </nav>
+    <div class="header-actions">
+      <div class="glass-control" title="Настройка прозрачности стеклянных панелей">
+        <span>Стекло</span>
+        <input id="alpha-slider" type="range" min="0.35" max="1" step="0.05" value="0.78" />
       </div>
-    </div>
-
-    <div class="mobile-nav" id="mobile-nav">
-      <nav class="wrap" aria-label="Мобильная навигация">
-        <ul>
-          <li><a href="#top">Главная</a></li>
-          <li><a href="#services">Услуги</a></li>
-          <li><a class="mobile-phone" href="tel:+79064900708">
-            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-            +7 (906) 490-07-08
-          </a></li>
-        </ul>
-      </nav>
+      <button class="btn btn-light" onclick="openModal()">Заказать печать</button>
     </div>
   </header>
 
-  <main id="main">
+  <!-- HERO С ВРАЩАЮЩИМСЯ BAMBU LAB P1S -->
+  <section class="hero">
+    <div class="hero-stage">
+      <div class="hero-bg-title" id="bg-title">FORMA</div>
+      <canvas id="three-canvas"></canvas>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="status-pill"><span class="pulse" aria-hidden="true"></span>Ставрополь · приём в офисе и выезд</p>
-            <h1 id="hero-title">Ремонт и настройка <span class="grad">электроники</span> в Ставрополе</h1>
-            <p class="hero-lead">Ремонт в офисе или выезд к вам. Работаю сам: называю цену до начала работ, даю гарантию и помогаю с запчастями.</p>
+      <div class="hero-overlay-left">
+        <span class="micro-label">[01] — 3D-модели в Ставрополе</span>
+        <h1 class="hero-title">3D-печать без компромиссов</h1>
+        <p class="hero-desc">
+          Точные модели и прототипы на Bambu Lab P1S. Глянцевая поверхность, инженерные пластики и быстрый заказ в Ставрополе.
+        </p>
+      </div>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="tel:+79064900708">
-                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-                Позвонить
-              </a>
-              <a class="btn btn-ghost" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
-                <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
-                Написать в Telegram
-              </a>
+      <div class="hero-overlay-right">
+        <p class="hero-desc">
+          Печать на скорости до 500 мм/с. Вкуснее всего — сразу из термокамеры P1S.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#formats" class="btn btn-light">Выбрать формат →</a>
+          <a href="#where" class="btn btn-dark">Где забрать</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">Крутите и листайте вниз</div>
+  </section>
+
+  <!-- СЕКЦИЯ 02: ТРИ ФОРМАТА (Аналог "Три вкуса холода") -->
+  <section id="formats" class="reveal">
+    <div class="section-header">
+      <span class="micro-label">[02] — ФОРМАТЫ</span>
+      <h2 class="section-title">Три формата работы</h2>
+    </div>
+
+    <div class="formats-grid">
+      <div class="format-list">
+        <div class="format-item active" data-title="Готовая печать" data-desc="Загружайте STL / 3MF / OBJ — подготовим G-code и напечатаем на Bambu Lab P1S в Ставрополе.">
+          <h3>Готовая 3D-печать</h3>
+          <p>PLA, PETG, ABS/ASA и композиты. Чистая постобработка кромок.</p>
+        </div>
+        <div class="format-item" data-title="3D-моделирование" data-desc="Разработаем CAD-модель с нуля по вашим эскизам, чертежам или фото.">
+          <h3>Индивидуальные модели</h3>
+          <p>Прототипы, корпуса, шестерни, крепления и детали под замену.</p>
+        </div>
+        <div class="format-item" data-title="Серийные тиражи" data-desc="Печать небольшими партиями с контролем допусков и единым качеством слоя.">
+          <h3>Мелкосерийное производство</h3>
+          <p>До 16 цветов и поддержка инженерных пластиков для бизнеса.</p>
+        </div>
+      </div>
+
+      <div class="format-preview glass-panel">
+        <div class="printer-glow"></div>
+        <div class="printer-badge-card">
+          <span class="dot-live"></span>
+          <span>Bambu Lab P1S · Готов к печати</span>
+10:09
+</div>
+
+        <div class="preview-visual">
+          <span class="micro-label">Активный режим</span>
+          <div class="big-word" id="preview-title">Готовая печать</div>
+          <p id="preview-desc">
+            Загружайте STL / 3MF / OBJ — подготовим G-code и напечатаем на Bambu Lab P1S в Ставрополе.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 03: ТЕХНОЛОГИИ БЕЗ ЛИШНЕГО (Аналог "Состав без лишнего") -->
+  <section id="specs" class="reveal">
+    <span class="micro-label">[03] — ТЕХНОЛОГИИ</span>
+    <div class="specs-grid">
+      <div>
+        <h2 class="section-title">Точность без<br>лишнего</h2>
+
+        <div class="specs-list">
+          <div class="spec-row">
+            <div class="spec-num">0.08<small>мм</small></div>
+            <div class="spec-info">
+              <h4>Толщина слоя</h4>
+              <p>Как в литейке: минимальные ступеньки и гладкие стенки даже на мелких деталях.</p>
             </div>
-
-            <ul class="hero-chips">
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>12 лет опыта</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>Диагностика 0 ₽ при ремонте</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Гарантия до 6 месяцев</li>
-            </ul>
           </div>
 
-          <aside class="hero-panel glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="150" aria-label="Условия работы">
-            <div class="panel-head">
-              <span class="panel-path">~/master/status</span>
-              <span class="panel-live"><i aria-hidden="true"></i>принимаю заявки</span>
+          <div class="spec-row">
+            <div class="spec-num">500<small>мм/с</small></div>
+            <div class="spec-info">
+              <h4>Скорость CoreXY</h4>
+              <p>Печать срочных моделей в день обращения без потери прочности.</p>
             </div>
+          </div>
 
-            <dl class="panel-list">
-              <div class="panel-row"><dt>приём</dt><dd>Офис · ул. Лермонтова, 000</dd></div>
-              <div class="panel-row"><dt>выезд</dt><dd>Ставрополь и край</dd></div>
-              <div class="panel-row"><dt>диагностика</dt><dd><b>0 ₽</b> при ремонте</dd></div>
-              <div class="panel-row"><dt>гарантия</dt><dd>до 6 месяцев</dd></div>
-              <div class="panel-row"><dt>часы</dt><dd>Пн–Сб · 09:00–19:00 <span>(МСК+0)</span></dd></div>
-            </dl>
-
-            <div class="panel-term">
-              <span class="prompt" aria-hidden="true">&gt;</span>
-              <span>ожидаю вашу заявку</span>
-              <span class="caret" aria-hidden="true"></span>
-            </div>
-          </aside>
-        </div>
-
-        <ul class="quick-services" aria-label="Основные услуги">
-          <li data-aos="fade-up" data-aos-duration="800">
-            <a class="quick-card glass" href="#services">
-              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-              <h3>Телефоны и планшеты</h3>
-              <span class="quick-price">от 1 500 ₽</span>
-            </a>
-          </li>
-          <li data-aos="fade-up" data-aos-duration="800" data-aos-delay="80">
-            <a class="quick-card glass" href="#services">
-              <svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>
-              <h3>Ноутбуки и ПК</h3>
-              <span class="quick-price">от 2 000 ₽</span>
-            </a>
-          </li>
-          <li data-aos="fade-up" data-aos-duration="800" data-aos-delay="160">
-            <a class="quick-card glass" href="#services">
-              <svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>
-              <h3>Windows и программы</h3>
-              <span class="quick-price">от 1 000 ₽</span>
-            </a>
-          </li>
-          <li data-aos="fade-up" data-aos-duration="800" data-aos-delay="240">
-            <a class="quick-card glass" href="#services">
-              <svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>
-              <h3>Wi-Fi и сети</h3>
-              <span class="quick-price">от 800 ₽</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="section-head" data-aos="fade-up" data-aos-duration="800">
-          <p class="eyebrow"><span class="eyebrow-num">01</span> Услуги</p>
-          <h2 id="services-title">Что ремонтирую и настраиваю</h2>
-          <p>Беру в работу телефоны, ноутбуки, планшеты, мониторы, телевизоры и другую бытовую электронику. Если не уверены, что ваш случай — мой, позвоните: подскажу по телефону.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service service-wide glass" data-aos="fade-up" data-aos-duration="800">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-              <span class="service-price">от 1 500 ₽</span>
-            </div>
-            <h3>Ремонт телефонов и планшетов</h3>
-            <p>Замена экранов, аккумуляторов и разъёмов, чистка после влаги, пайка плат. Скажу, что имеет смысл ремонтировать, а что — нет.</p>
-          </article>
-
-          <article class="service service-wide glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span>
-              <span class="service-price">от 2 000 ₽</span>
-            </div>
-            <h3>Ремонт ноутбуков</h3>
-            <p>Не включается, перегревается, шумит, не держит заряд — найду причину и починю. Чистка от пыли и замена термопасты — отдельная услуга.</p>
-          </article>
-
-          <article class="service glass" data-aos="fade-up" data-aos-duration="800">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
-              <span class="service-price">от 2 500 ₽</span>
-            </div>
-            <h3>Мониторы и телевизоры</h3>
-            <p>Нет изображения, полосы на экране, не работает подсветка. Ремонтирую блоки питания и платы, подбираю совместимые детали.</p>
-          </article>
-
-          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></span>
-              <span class="service-price">0 ₽ при ремонте</span>
-            </div>
-            <h3>Диагностика</h3>
-            <p>Разберу, проверю питание и плату, назову причину и точную стоимость. Бесплатно, если ремонт делаете у меня.</p>
-          </article>
-
-          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg></span>
-              <span class="service-price">от 1 000 ₽</span>
-            </div>
-            <h3>Windows и программы</h3>
-            <p>Установка и переустановка Windows, драйверы, офисные программы, антивирус. Сохраню ваши файлы, если диск ещё читается.</p>
-          </article>
-
-          <article class="service glass" data-aos="fade-up" data-aos-duration="800">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
-              <span class="service-price">от 800 ₽</span>
-            </div>
-            <h3>Wi-Fi и сети</h3>
-            <p>Настрою роутер, усилю сигнал в квартире, соберу домашнюю сеть, подключу принтер и сетевой диск.</p>
-          </article>
-
-          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-tv"/></svg></span>
-              <span class="service-price">от 1 200 ₽</span>
-            </div>
-            <h3>Установка техники</h3>
-            <p>Телевизоры, кронштейны, видеокамеры, приставки. Подключу, настрою и покажу, как пользоваться.</p>
-          </article>
-
-          <article class="service glass" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
-            <div class="service-top">
-              <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
-              <span class="service-price">0 ₽ при заказе</span>
-            </div>
-            <h3>Подбор и покупка</h3>
-            <p>Помогу выбрать устройство или комплектующие под задачу и бюджет. Могу купить и привезти — с чеком и гарантией магазина.</p>
-          </article>
-        </div>
-
-        <div class="cta-strip glass" data-aos="fade-up" data-aos-duration="800">
-          <div class="wrap">
-            <div class="cta-inner">
-              <h3>Есть вопрос?</h3>
-              <p>Позвоните или напишите — расскажу, что можно сделать с вашей техникой.</p>
-              <div class="cta-actions">
-                <a class="btn btn-primary" href="tel:+79064900708">
-                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-                  Позвонить
-                </a>
-                <a class="btn btn-ghost" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
-                  Написать в Telegram
-                </a>
-              </div>
+          <div class="spec-row">
+            <div class="spec-num">256³<small>мм</small></div>
+            <div class="spec-info">
+              <h4>Область построения</h4>
+              <p>Закрытая термокамера P1S позволяет печатать ABS/ASA и крупные сборки.</p>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <footer class="site-footer" id="footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <a class="brand" href="#top" aria-label="Мастерская «Схема» — в начало страницы">
-              <span class="brand-mark" aria-hidden="true">С</span>
-              <span class="brand-text">
-                <strong>Схема</strong>
-                <span>ремонт электроники</span>
-              </span>
-            </a>
-            <p class="footer-text">Работаю в Ставрополе: ремонт телефонов, ноутбуков, планшетов, мониторов, телевизоров и другой электроники. Диагностика бесплатно при ремонте.</p>
-          </div>
-          <div class="footer-col">
-            <nav class="nav" aria-label="Навигация в подвале">
-              <a href="#top">Главная</a>
-              <a href="#services">Услуги</a>
-            </nav>
-          </div>
-          <div class="footer-col">
-            <div class="footer-contacts">
-              <a href="tel:+79064900708">+7 (906) 490 07 08</a>
-              <a href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">Telegram</a>
-              <address>Ставрополь, ул. Лермонтова, 000<br>Пн–Сб · 09:00–19:00</address>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bar">
-          <p class="footer-copyright">© 2026 Мастерская «Схема». Все права защищены.</p>
+      <div class="specs-card glass-panel">
+        <span class="micro-label">P1S Chamber Status</span>
+        <h3 style="font-family: 'Manrope', sans-serif; font-size: 24px;">Активная печать слоя</h3>
+        <div class="layer-bar"></div>
+        <p style="font-size: 13.5px; color: var(--muted); line-height: 1.55;">
+          Температура сопла: 220°C · Стол: 65°C · Камера закрыта. Прозрачная передняя дверца позволяет контролировать каждый слой.
+        </p>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:rgba(255,255,255,0.65);">
+          <span>Материал: PLA Matte White</span>
+          <span>Ставрополь · ул. Мира</span>
         </div>
       </div>
-    </footer>
-  </main>
+    </div>
+  </section>
 
-  <div class="mobile-bar" id="mobile-bar" aria-hidden="true">
-    <div class="wrap">
-      <div class="mobile-bar-inner">
-        <a class="btn btn-primary" href="tel:+79064900708">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          Позвонить
-        </a>
-        <a class="btn btn-ghost" href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
-          Telegram
-        </a>
+  <!-- СЕКЦИЯ 04: ГДЕ ЗАКАЗАТЬ В СТАВРОПОЛЕ (Аналог "Где взять FIRN") -->
+  <section id="where" class="reveal">
+    <div class="where-header">
+      <div>
+        <span class="micro-label">[04] — ГДЕ ЗАБРАТЬ</span>
+        <h2 class="section-title">Где заказать FORMA</h2>
       </div>
+      <p style="color: var(--muted); font-size: 13.5px; max-width: 280px; text-align: right;">
+        Онлайн-заказ, самовывоз в Ставрополе или доставка по городу и всей России. Удобнее всего — прямо из цеха.
+      </p>
+    </div>
+
+    <div class="cards-3">
+      <div class="place-card glass-panel">
+        <div>
+          <span class="num">01</span>
+          <h3>Онлайн-заказ</h3>
+          <p>Отправьте свою 3D-модель или опишите задачу — рассчитаем стоимость и сроки за 15 минут.</p>
+        </div>
+        <div class="footer-note">
+          <span>STL / STEP / 3MF</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <div class="place-card glass-panel">
+        <div>
+          <span class="num">02</span>
+          <h3>Самовывоз в Ставрополе</h3>
+          <p>Заберите готовую модель в центре города по предварительной договоренности.</p>
+        </div>
+        <div class="footer-note">
+          <span>Ставрополь, центр</span>
+          <span>→</span>
+        </div>
+      </div>
+
+      <div class="place-card glass-panel">
+        <div>
+          <span class="num">03</span>
+          <h3>Доставка по городу и РФ</h3>
+          <p>Курьер по Ставрополю в день готовности или отправка СДЭК в любой регион.</p>
+        </div>
+        <div class="footer-note">
+          <span>1–2 часа по городу</span>
+          <span>→</span>
+        </div>
+      </div>
+10:09
+</div>
+  </section>
+
+  <footer>
+    <div>© 2026 FORMA — 3D-модели и печать в Ставрополе. Bambu Lab P1S.</div>
+    <div>Сделано в стиле монохромного 3D-лендинга</div>
+  </footer>
+
+  <!-- МОДАЛКА ЗАКАЗА -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3>Заказать 3D-печать</h3>
+      <p>Оставьте контакт и краткое описание задачи — свяжемся с вами по Ставрополю.</p>
+      <form onsubmit="submitOrder(event)">
+        <div class="field">
+          <label>Ваше имя или Telegram</label>
+          <input type="text" required placeholder="@username / Иван" />
+        </div>
+        <div class="field">
+          <label>Формат услуги</label>
+          <select>
+            <option>Печать по готовой 3D-модели</option>
+            <option>3D-моделирование с нуля</option>
+            <option>Мелкая серия / запчасть</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Комментарий</label>
+          <input type="text" placeholder="Размер, пластик, сроки..." />
+        </div>
+        <div style="display:flex; gap:10px; margin-top:18px;">
+          <button type="submit" class="btn btn-light" style="flex:1;">Отправить заявку</button>
+          <button type="button" class="btn btn-dark" onclick="closeModal()">Закрыть</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="script.js"></script>
+  <!-- 3D СЦЕНА: БЕЛЫЙ BAMBU LAB P1S -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const scene = new THREE.Scene();
+
+    // Окружение для реалистичных бликов на белом пластике и стекле
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTexture;
+
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0.25, 8.6);
+
+    // Освещение
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(4, 6, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xb8d4ff, 2.4);
+    rimLight.position.set(-5, 3, -4);
+    scene.add(rimLight);
+
+    const bottomLight = new THREE.PointLight(0xffffff, 2.2, 12);
+    bottomLight.position.set(0, -2.4, 2.5);
+    scene.add(bottomLight);
+
+    // Группа принтера Bambu Lab P1S
+    const printerGroup = new THREE.Group();
+    scene.add(printerGroup);
+
+    // Материалы
+    const whiteShellMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf1f3f6,
+      roughness: 0.24,
+      metalness: 0.08,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.2
+    });
+
+    const lightGreyMat = new THREE.MeshStandardMaterial({
+      color: 0xd4d8df,
+      roughness: 0.35,
+      metalness: 0.2
+    });
+
+    const darkInnerMat = new THREE.MeshStandardMaterial({
+      color: 0x101114,
+      roughness: 0.65,
+      metalness: 0.25
+    });
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1b2028,
+      roughness: 0.08,
+      metalness: 0.1,
+      transmission: 0.72,
+      transparent: true,
+      opacity: 0.42,
+      thickness: 0.2,
+      ior: 1.45
+    });
+
+    const silverMetalMat = new THREE.MeshStandardMaterial({
+      color: 0xc9cfd8,
+      roughness: 0.22,
+      metalness: 0.85
+    });
+
+    // Размеры корпуса P1S (пропорционально реальному закрытому корпусу)
+    const W = 2.15, H = 2.45, D = 2.15;
+    const t = 0.14; // толщина стенок
+
+    // 1. Внутренняя тёмная камера
+    const innerBox = new THREE.Mesh(
+      new RoundedBoxGeometry(W - t * 1.8, H - t * 1.8, D - t * 1.8, 4, 0.08),
+10:09
+darkInnerMat
+    );
+    printerGroup.add(innerBox);
+
+    // 2. Внешние белые стенки (боковины, задняя, дно, верхняя рамка)
+    // Задняя стенка
+    const backWall = new THREE.Mesh(new RoundedBoxGeometry(W, H, t, 5, 0.07), whiteShellMat);
+    backWall.position.z = -D / 2 + t / 2;
+    printerGroup.add(backWall);
+
+    // Левая и правая белые стенки
+    const sideGeo = new RoundedBoxGeometry(t, H, D, 5, 0.07);
+    const leftWall = new THREE.Mesh(sideGeo, whiteShellMat);
+    leftWall.position.x = -W / 2 + t / 2;
+    printerGroup.add(leftWall);
+
+    const rightWall = new THREE.Mesh(sideGeo, whiteShellMat);
+    rightWall.position.x = W / 2 - t / 2;
+    printerGroup.add(rightWall);
+
+    // Дно (белое основание)
+    const bottomBase = new THREE.Mesh(new RoundedBoxGeometry(W, t * 1.25, D, 4, 0.06), whiteShellMat);
+    bottomBase.position.y = -H / 2 + (t * 1.25) / 2;
+    printerGroup.add(bottomBase);
+
+    // Верхняя белая рамка вокруг стеклянной крышки
+    const topFrameH = 0.09;
+    const topY = H / 2 - topFrameH / 2;
+    const topBack = new THREE.Mesh(new RoundedBoxGeometry(W, topFrameH, 0.24, 3, 0.03), whiteShellMat);
+    topBack.position.set(0, topY, -D / 2 + 0.12);
+    printerGroup.add(topBack);
+
+    const topFront = new THREE.Mesh(new RoundedBoxGeometry(W, topFrameH, 0.24, 3, 0.03), whiteShellMat);
+    topFront.position.set(0, topY, D / 2 - 0.12);
+    printerGroup.add(topFront);
+
+    const topLeft = new THREE.Mesh(new RoundedBoxGeometry(0.24, topFrameH, D, 3, 0.03), whiteShellMat);
+    topLeft.position.set(-W / 2 + 0.12, topY, 0);
+    printerGroup.add(topLeft);
+
+    const topRight = new THREE.Mesh(new RoundedBoxGeometry(0.24, topFrameH, D, 3, 0.03), whiteShellMat);
+    topRight.position.set(W / 2 - 0.12, topY, 0);
+    printerGroup.add(topRight);
+
+    // Стеклянная верхняя крышка P1S
+    const topGlass = new THREE.Mesh(
+      new RoundedBoxGeometry(W - 0.44, 0.04, D - 0.44, 2, 0.02),
+      glassMat
+    );
+    topGlass.position.y = H / 2 - 0.02;
+    printerGroup.add(topGlass);
+
+    // 3. Передняя часть: рамка + прозрачная стеклянная дверца
+    const frontFrameW = 0.16;
+    const frontLeft = new THREE.Mesh(new RoundedBoxGeometry(frontFrameW, H, t, 4, 0.05), whiteShellMat);
+    frontLeft.position.set(-W / 2 + frontFrameW / 2, 0, D / 2 - t / 2);
+    printerGroup.add(frontLeft);
+
+    const frontRight = new THREE.Mesh(new RoundedBoxGeometry(frontFrameW, H, t, 4, 0.05), whiteShellMat);
+    frontRight.position.set(W / 2 - frontFrameW / 2, 0, D / 2 - t / 2);
+    printerGroup.add(frontRight);
+
+    const frontTop = new THREE.Mesh(new RoundedBoxGeometry(W, 0.2, t, 4, 0.05), whiteShellMat);
+    frontTop.position.set(0, H / 2 - 0.1, D / 2 - t / 2);
+    printerGroup.add(frontTop);
+
+    const frontBottom = new THREE.Mesh(new RoundedBoxGeometry(W, 0.18, t, 4, 0.05), whiteShellMat);
+    frontBottom.position.set(0, -H / 2 + 0.09, D / 2 - t / 2);
+    printerGroup.add(frontBottom);
+
+    // Прозрачная тёмная дверца
+    const frontGlass = new THREE.Mesh(
+      new RoundedBoxGeometry(W - frontFrameW * 2 + 0.04, H - 0.38, 0.045, 3, 0.02),
+      glassMat
+    );
+    frontGlass.position.set(0, 0, D / 2 - 0.045);
+    printerGroup.add(frontGlass);
+
+    // Ручка дверцы (справа)
+    const doorHandle = new THREE.Mesh(
+      new RoundedBoxGeometry(0.06, 0.52, 0.12, 3, 0.02),
+      silverMetalMat
+    );
+    doorHandle.position.set(W / 2 - 0.22, -0.05, D / 2 + 0.02);
+    printerGroup.add(doorHandle);
+
+    // 4. Внутренности камеры P1S: стол, деталь печати, подсветка, каретка
+    // Стол PEI (золотисто-тёмный / графитовый)
+    const bedMat = new THREE.MeshStandardMaterial({
+      color: 0x3a352e,
+      roughness: 0.45,
+      metalness: 0.65
+    });
+    const printBed = new THREE.Mesh(new RoundedBoxGeometry(1.42, 0.05, 1.42, 2, 0.02), bedMat);
+    printBed.position.set(0, -0.62, 0);
+    printerGroup.add(printBed);
+
+    // Напечатанная белая 3D-деталь на столе (послойная ваза/куб)
+    const printedPartGroup = new THREE.Group();
+10:09
+printedPartGroup.position.set(0, -0.58, 0);
+    printerGroup.add(printedPartGroup);
+
+    const partMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.25,
+      metalness: 0.05,
+      clearcoat: 0.5
+    });
+
+    for (let i = 0; i < 14; i++) {
+      const layer = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28 + Math.sin(i * 0.45) * 0.08, 0.28 + Math.sin(i * 0.45) * 0.08, 0.035, 6),
+        partMat
+      );
+      layer.position.y = i * 0.04;
+      layer.rotation.y = i * 0.12;
+      printedPartGroup.add(layer);
+    }
+
+    // Светодиодная лента внутри сверху + свет
+    const ledBar = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 0.03, 0.05),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    ledBar.position.set(0, H / 2 - 0.2, 0.5);
+    printerGroup.add(ledBar);
+
+    const chamberLight = new THREE.PointLight(0xeef5ff, 3.5, 4.5);
+    chamberLight.position.set(0, 0.55, 0.35);
+    printerGroup.add(chamberLight);
+
+    // Каретка и печатающая головка
+    const gantry = new THREE.Group();
+    gantry.position.set(0, 0.2, 0);
+    printerGroup.add(gantry);
+
+    const xRod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.65, 12), silverMetalMat);
+    xRod.rotation.z = Math.PI / 2;
+    gantry.add(xRod);
+
+    const toolhead = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.28, 0.24, 3, 0.03), lightGreyMat);
+    toolhead.position.set(0.25, 0.02, 0.1);
+    gantry.add(toolhead);
+
+    const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.09, 12), silverMetalMat);
+    nozzle.position.set(0.25, -0.15, 0.1);
+    gantry.add(nozzle);
+
+    // 5. Экранчик на передней верхней панели
+    const screenBack = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.12, 0.04, 2, 0.01), darkInnerMat);
+    screenBack.position.set(W / 2 - 0.36, H / 2 - 0.09, D / 2 + 0.01);
+    screenBack.rotation.x = -0.35;
+    printerGroup.add(screenBack);
+
+    const screenGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.26, 0.065),
+      new THREE.MeshBasicMaterial({ color: 0xa9c7ff })
+    );
+    screenGlow.position.set(W / 2 - 0.36, H / 2 - 0.086, D / 2 + 0.032);
+    screenGlow.rotation.x = -0.35;
+    printerGroup.add(screenGlow);
+
+    // 6. Катушка с белым филаментом сверху (характерный силуэт 3D-принтера)
+    const spoolGroup = new THREE.Group();
+    spoolGroup.position.set(-0.35, H / 2 + 0.34, -0.35);
+    spoolGroup.rotation.z = 0.15;
+    printerGroup.add(spoolGroup);
+
+    const spoolSideGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.045, 28);
+    const spoolLeft = new THREE.Mesh(spoolSideGeo, whiteShellMat);
+    spoolLeft.rotation.z = Math.PI / 2;
+    spoolLeft.position.x = -0.17;
+    spoolGroup.add(spoolLeft);
+
+    const spoolRight = new THREE.Mesh(spoolSideGeo, whiteShellMat);
+    spoolRight.rotation.z = Math.PI / 2;
+    spoolRight.position.x = 0.17;
+    spoolGroup.add(spoolRight);
+
+    const filamentRoll = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.34, 0.34, 0.29, 28),
+      new THREE.MeshStandardMaterial({ color: 0xeef0f4, roughness: 0.35 })
+    );
+    filamentRoll.rotation.z = Math.PI / 2;
+    spoolGroup.add(filamentRoll);
+
+    // Ножки принтера
+    const footGeo = new THREE.CylinderGeometry(0.09, 0.11, 0.12, 16);
+    const footMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.7 });
+    [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]].forEach(([fx, fz]) => {
+      const foot = new THREE.Mesh(footGeo, footMat);
+      foot.position.set(fx, -H / 2 - 0.05, fz);
+      printerGroup.add(foot);
+    });
+
+    // 7. Парящие 3D-детали вокруг принтера (как ледяные кубики вокруг банки FIRN)
+    const floaters = [];
+    const floaterGeos = [
+      new RoundedBoxGeometry(0.28, 0.28, 0.28, 3, 0.04),
+      new THREE.IcosahedronGeometry(0.17, 0),
+      new THREE.TorusGeometry(0.16, 0.05, 12, 24),
+      new RoundedBoxGeometry(0.22, 0.34, 0.16, 3, 0.03)
+    ];
+
+    const floaterPositions = [
+      [-2.15, 0.85, 0.4],
+      [2.2, 0.65, -0.2],
+      [-1.9, -0.95, -0.5],
+10:09
+[1.95, -0.8, 0.6],
+      [-1.45, 1.45, -0.9],
+      [1.65, 1.25, 0.85],
+      [0.25, -1.45, 0.95],
+      [-0.6, 1.55, 1.1]
+    ];
+
+    floaterPositions.forEach((pos, idx) => {
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: idx % 2 === 0 ? 0xf4f6fa : 0xb8c2d1,
+        roughness: 0.22,
+        metalness: 0.25,
+        clearcoat: 0.5
+      });
+      const mesh = new THREE.Mesh(floaterGeos[idx % floaterGeos.length], mat);
+      mesh.position.set(...pos);
+      mesh.userData = {
+        basePos: new THREE.Vector3(...pos),
+        phase: idx * 1.1,
+        speed: 0.5 + (idx % 3) * 0.15
+      };
+      scene.add(mesh);
+      floaters.push(mesh);
+    });
+
+    // Интерактивность мыши
+    let mouseX = 0, mouseY = 0;
+    let targetRotY = 0, targetRotX = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      mouseX = nx;
+      mouseY = ny;
+    });
+
+    // Изменение размера
+    function resize() {
+      const parent = canvas.parentElement;
+      const w = parent.clientWidth;
+      const h = parent.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Анимация
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Плавное вращение белого Bambu Lab P1S
+      printerGroup.rotation.y = t * 0.45 + mouseX * 0.35;
+      printerGroup.rotation.x = Math.sin(t * 0.5) * 0.05 + mouseY * 0.12;
+      printerGroup.position.y = Math.sin(t * 1.2) * 0.06;
+
+      // Движение каретки и рост детали внутри принтера
+      toolhead.position.x = Math.sin(t * 2.4) * 0.42;
+      toolhead.position.z = Math.cos(t * 1.8) * 0.32;
+      nozzle.position.x = toolhead.position.x;
+      nozzle.position.z = toolhead.position.z;
+      gantry.position.y = -0.1 + Math.sin(t * 1.2) * 0.14;
+      printedPartGroup.scale.y = 0.85 + Math.sin(t * 1.2) * 0.08;
+
+      // Парящие кубы/детали
+      floaters.forEach((m) => {
+        const d = m.userData;
+        m.position.y = d.basePos.y + Math.sin(t * 1.3 + d.phase) * 0.18;
+        m.position.x = d.basePos.x + Math.cos(t * 0.8 + d.phase) * 0.08;
+        m.rotation.x = t * 0.35 + d.phase;
+        m.rotation.y = t * 0.45 + d.phase;
+      });
+
+      // Легкий параллакс фоновой надписи FORMA
+      const bgTitle = document.getElementById('bg-title');
+      if (bgTitle) {
+        bgTitle.style.transform = `translate3d(${mouseX * -12}px, ${10 + mouseY * -8}px, 0) scale(1.02)`;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+
+  <!-- UI Скрипты -->
+  <script>
+    // Прозрачность стеклянных панелей
+    const alphaSlider = document.getElementById('alpha-slider');
+    alphaSlider.addEventListener('input', (e) => {
+      document.documentElement.style.setProperty('--ui-alpha', e.target.value);
+    });
+
+    // Интерактивность блока "Три формата"
+    const formatItems = document.querySelectorAll('.format-item');
+    const previewTitle = document.getElementById('preview-title');
+    const previewDesc = document.getElementById('preview-desc');
+
+    formatItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        formatItems.forEach((i) => i.classList.remove('active'));
+        item.classList.add('active');
+        previewTitle.textContent = item.dataset.title;
+        previewDesc.textContent = item.dataset.desc;
+      });
+    });
+
+    // Появление блоков при скролле
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Модальное окно
+10:09
+function openModal() {
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+    function submitOrder(e) {
+      e.preventDefault();
+      closeModal();
+      alert('Заявка отправлена! Мы свяжемся с вами по Ставрополю.');
+    }
+  </script>
 </body>
 </html>
 
