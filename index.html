@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СХЕМА — ремонт электроники в Ставрополе</title>
+  <meta name="description" content="Ремонт и настройка электроники в Ставрополе: телефоны, ноутбуки, телевизоры, диагностика и пайка, Wi-Fi, установка техники. Офис и выезд, диагностика 0 ₽ при ремонте, гарантия до 6 месяцев.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a'/%3E%3Cpath d='M44 22c-3-3-7-5-11-5-8 0-14 6-14 15s6 15 14 15c4 0 8-2 11-5' fill='none' stroke='%23ff6a2b' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <div class="bg" aria-hidden="true">
+    <span class="bg-glow bg-glow-1"></span>
+    <span class="bg-glow bg-glow-2"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+  </div>
+
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="СХЕМА — ремонт электроники в Ставрополе, в начало страницы">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">СХЕМА <small>СТАВРОПОЛЬ</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services" data-nav="services">Услуги</a>
+        <a href="#features" data-nav="features">Гарантия</a>
+        <a href="#how" data-nav="how">Как работаю</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="cart-btn call-btn" href="tel:+79620000000" aria-label="Позвонить: +7 (962) 000-00-00">
+          <span>Позвонить</span>
+          <span class="cart-count call-num">+7 (962) 000-00-00</span>
+        </a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="#services"><span>01</span>Услуги</a>
+      <a href="#features"><span>02</span>Гарантия</a>
+      <a href="#how"><span>03</span>Как работаю</a>
+      <a href="tel:+79620000000"><span>04</span>+7 (962) 000-00-00</a>
+      <button class="mobile-cart" type="button" data-open-lead><span>Оставить заявку</span><b>→</b></button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-word" id="heroWord" aria-hidden="true">СХЕМА</div>
+
+      <div class="hero-topline">
+        <span class="mono">[ РЕМОНТ ЭЛЕКТРОНИКИ · СТАВРОПОЛЬ ]</span>
+        <span class="mono hero-topline-right">ОФИС · ВЫЕЗД · ГАРАНТИЯ</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="micro"><i>[01]</i> — МАСТЕРСКАЯ В СТАВРОПОЛЕ</p>
+        <h1 id="hero-title">Ремонт электроники в Ставрополе</h1>
+        <p class="hero-sub">Телефоны, ноутбуки, телевизоры, Wi-Fi и установка техники. Ремонт в офисе или выезд к вам — называю цену до начала работ и даю гарантию.</p>
+        <div class="cta">
+          <a class="btn btn-light" href="tel:+79620000000">Позвонить</a>
+          <button class="btn btn-ghost" type="button" data-open-lead>Оставить заявку</button>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-model">
+          <span class="micro">УСТРОЙСТВО <b id="heroModelIdx">01</b> / 04</span>
+          <strong id="heroModelName">Смартфоны и планшеты</strong>
+          <span class="hero-model-meta" id="heroModelMeta">Экран · аккумулятор · разъёмы</span>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+          <span>Листайте — устройство повернётся</span>
+          <span class="mouse"><i></i></span>
+        </div>
+      </div>
+
+      <div class="fallback-object" aria-hidden="true">
+        <svg viewBox="0 0 280 280" fill="none">
+          <defs>
+            <linearGradient id="fb-a" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e9e9ee"/>
+              <stop offset=".5" stop-color="#8e8e97"/>
+              <stop offset="1" stop-color="#3a3a42"/>
+            </linearGradient>
+          </defs>
+          <rect x="64" y="64" width="152" height="152" rx="22" fill="#23242b" stroke="url(#fb-a)" stroke-width="2"/>
+          <rect x="98" y="98" width="84" height="84" rx="12" fill="url(#fb-a)"/>
+          <rect x="122" y="122" width="36" height="36" rx="6" fill="#ff6a2b"/>
+          <g stroke="url(#fb-a)" stroke-width="4" stroke-linecap="round">
+            <path d="M84 40v24M110 40v24M138 40v24M166 40v24M194 40v24"/>
+            <path d="M84 216v24M110 216v24M138 216v24M166 216v24M194 216v24"/>
+            <path d="M40 84h24M40 110h24M40 138h24M40 166h24M40 194h24"/>
+            <path d="M216 84h24M216 110h24M216 138h24M216 166h24M216 194h24"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <div class="hero-space" aria-hidden="true"></div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-half">
+          <span>Телефоны</span><i></i><span>Ноутбуки</span><i></i><span>Планшеты</span><i></i><span>Телевизоры</span><i></i><span>Мониторы</span><i></i><span>Wi-Fi и сети</span><i></i><span>Windows и программы</span><i></i><span>Установка техники</span><i></i><span>Выезд по Ставрополю</span><i></i><span>Гарантия до 6 месяцев</span><i></i>
+          <span>Телефоны</span><i></i><span>Ноутбуки</span><i></i><span>Планшеты</span><i></i><span>Телевизоры</span><i></i><span>Мониторы</span><i></i><span>Wi-Fi и сети</span><i></i><span>Windows и программы</span><i></i><span>Установка техники</span><i></i><span>Выезд по Ставрополю</span><i></i><span>Гарантия до 6 месяцев</span><i></i>
+        </div>
+        <div class="ticker-half">
+          <span>Телефоны</span><i></i><span>Ноутбуки</span><i></i><span>Планшеты</span><i></i><span>Телевизоры</span><i></i><span>Мониторы</span><i></i><span>Wi-Fi и сети</span><i></i><span>Windows и программы</span><i></i><span>Установка техники</span><i></i><span>Выезд по Ставрополю</span><i></i><span>Гарантия до 6 месяцев</span><i></i>
+          <span>Телефоны</span><i></i><span>Ноутбуки</span><i></i><span>Планшеты</span><i></i><span>Телевизоры</span><i></i><span>Мониторы</span><i></i><span>Wi-Fi и сети</span><i></i><span>Windows и программы</span><i></i><span>Установка техники</span><i></i><span>Выезд по Ставрополю</span><i></i><span>Гарантия до 6 месяцев</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section catalog" id="services" aria-labelledby="services-title">
+      <div class="section-inner">
+        <div class="section-main">
+          <div class="section-head reveal">
+            <p class="micro"><i>[02]</i> — УСЛУГИ</p>
+            <h2 class="display" id="services-title">Что ремонтирую</h2>
+            <p class="section-lead">Выберите направление — устройство в превью сменится, а сроки и цена обновятся. Если не нашли свою поломку, позвоните: подскажу по телефону.</p>
+          </div>
+
+          <div class="model-list" role="group" aria-label="Направления ремонта">
+            <button class="model-item active reveal" type="button" data-model="0" aria-pressed="true">
+              <span class="mi-idx">01</span>
+              <span class="mi-body"><span class="mi-name">Смартфоны и планшеты</span><span class="mi-cat">Экран · аккумулятор · разъёмы</span></span>
+              <span class="mi-price">от 1 500 ₽</span>
+              <span class="mi-dot" aria-hidden="true"></span>
+            </button>
+            <button class="model-item reveal" type="button" data-model="1" aria-pressed="false" style="--d:1">
+              <span class="mi-idx">02</span>
+              <span class="mi-body"><span class="mi-name">Ноутбуки и ПК</span><span class="mi-cat">Питание · перегрев · клавиатура</span></span>
+              <span class="mi-price">от 2 000 ₽</span>
+              <span class="mi-dot" aria-hidden="true"></span>
+            </button>
+            <button class="model-item reveal" type="button" data-model="2" aria-pressed="false" style="--d:2">
+              <span class="mi-idx">03</span>
+              <span class="mi-body"><span class="mi-name">Телевизоры и мониторы</span><span class="mi-cat">Подсветка · платы · питание</span></span>
+              <span class="mi-price">от 2 500 ₽</span>
+              <span class="mi-dot" aria-hidden="true"></span>
+            </button>
+            <button class="model-item reveal" type="button" data-model="3" aria-pressed="false" style="--d:3">
+              <span class="mi-idx">04</span>
+              <span class="mi-body"><span class="mi-name">Диагностика и пайка</span><span class="mi-cat">Платы · микросхемы · разъёмы</span></span>
+              <span class="mi-price">0 ₽ при ремонте</span>
+              <span class="mi-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="model-detail reveal" id="modelDetail">
+            <p class="model-desc" id="modelDesc">Замена экранов, аккумуляторов и разъёмов, чистка после влаги, пайка плат. Скажу, что имеет смысл ремонтировать, а что — нет.</p>
+            <div class="model-specs">
+              <div><span>Диагностика</span><b id="specDiag">0 ₽ при ремонте</b></div>
+              <div><span>Срок</span><b id="specTerm">1–2 дня</b></div>
+              <div><span>Цена</span><b id="specPrice">от 1 500 ₽</b></div>
+            </div>
+            <div class="model-actions">
+              <button class="btn btn-light" type="button" data-open-lead>Оставить заявку <span class="arrow" aria-hidden="true">→</span></button>
+              <a class="btn btn-ghost" href="tel:+79620000000">Позвонить</a>
+              <span class="model-note">Диагностика бесплатна при ремонте</span>
+            </div>
+          </div>
+
+          <p class="also-line reveal">Также беру в работу: <span>установка Windows и программ</span> · <span>Wi-Fi, роутеры и домашние сети</span> · <span>установка телевизоров, кронштейнов и камер</span> · <span>подбор и покупка комплектующих</span>.</p>
+        </div>
+        <div class="dock" data-dock aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="section-inner">
+        <div class="section-main">
+          <div class="section-head reveal">
+            <p class="micro"><i>[03]</i> — ГАРАНТИИ</p>
+            <h2 class="display" id="features-title">Ремонт без сюрпризов</h2>
+          </div>
+
+          <div class="feature-rows">
+            <div class="feature-row reveal">
+              <div class="feature-num">0 ₽</div>
+              <div class="feature-text">
+                <h3>диагностика при ремонте</h3>
+                <p>Проверяю технику, называю причину и точную стоимость. Начинаю работы только после вашего согласия.</p>
+              </div>
+            </div>
+            <div class="feature-row reveal" style="--d:1">
+              <div class="feature-num">6</div>
+              <div class="feature-text">
+                <h3>месяцев гарантии</h3>
+                <p>Срок зависит от вида работ и деталей — фиксирую условия в заказе. Повторная неисправность по моей работе — исправлю бесплатно.</p>
+              </div>
+            </div>
+            <div class="feature-row reveal" style="--d:2">
+              <div class="feature-num">1–3</div>
+              <div class="feature-text">
+                <h3>дня на ремонт</h3>
+                <p>Обычно ремонт занимает 1–3 дня. Если нужна редкая запчасть — скажу срок заранее.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-card reveal" style="--d:1">
+          <div class="diag-card-head">
+            <span class="micro">DIAGNOSTIC PREVIEW</span>
+            <span class="pill">0 ₽ при ремонте</span>
+          </div>
+          <div class="diag-stage" aria-hidden="true">
+            <div class="scope">
+              <svg viewBox="0 0 320 160" preserveAspectRatio="none">
+                <polyline points="0,104 44,104 58,74 72,124 96,38 116,122 134,104 186,104 200,86 220,104 320,104"/>
+              </svg>
+              <span class="scope-label">Питание · плата · периферия</span>
+            </div>
+          </div>
+          <p>Проверяю питание, плату и периферию. Называю причину и стоимость до начала работ — без навязанных услуг.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="how-inner">
+        <div class="section-head reveal">
+          <p class="micro"><i>[04]</i> — КАК Я РАБОТАЮ</p>
+          <h2 class="display" id="how-title">От заявки до выдачи</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-num">01</span>
+            <h3>Заявка</h3>
+            <p>Позвоните или оставьте заявку. Уточню модель, симптом и когда удобно привезти технику.</p>
+          </article>
+          <article class="step reveal" style="--d:1">
+            <span class="step-num">02</span>
+            <h3>Диагностика и цена</h3>
+            <p>Проверяю технику, называю причину и точную стоимость. Начинаю только после вашего согласия.</p>
+          </article>
+          <article class="step reveal" style="--d:2">
+            <span class="step-num">03</span>
+            <h3>Ремонт и настройка</h3>
+            <p>Меняю неисправные детали, устанавливаю программы. Если запчасть под заказ — сразу скажу срок.</p>
+          </article>
+          <article class="step reveal" style="--d:3">
+            <span class="step-num">04</span>
+            <h3>Выдача с гарантией</h3>
+            <p>Проверяем технику вместе, показываю, что сделано. Даю гарантию и советы по эксплуатации.</p>
+          </article>
+        </div>
+
+        <div class="how-cta reveal">
+          <div class="how-actions">
+            <a class="btn btn-dark" href="tel:+79620000000">Позвонить +7 (962) 000-00-00</a>
+            <button class="btn btn-ghost" type="button" data-open-lead>Оставить заявку</button>
+          </div>
+          <span class="how-note">Офис: ул. Лермонтова, 000 · Пн–Сб 09:00–19:00 (МСК+0) · выезд по городу и краю</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>СХЕМА</strong>
+          <span>Ремонт и настройка электроники в Ставрополе. Приём в офисе и выезд к вам.</span>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="micro">РАЗДЕЛЫ</span>
+            <a href="#services">Услуги</a>
+            <a href="#features">Гарантия</a>
+            <a href="#how">Как работаю</a>
+          </div>
+          <div class="footer-col">
+            <span class="micro">СВЯЗЬ</span>
+            <a href="tel:+79620000000">+7 (962) 000-00-00</a>
+            <a href="https://wa.me/79620000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://t.me/schema26" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <button type="button" data-open-lead>Оставить заявку</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">СХЕМА</div>
+      <div class="footer-bottom">
+        <span>© 2026 СХЕМА — ремонт электроники</span>
+        <span>Ставрополь · офис и выезд</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="leadModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-close modal-close" id="modalClose" type="button" aria-label="Закрыть окно">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
